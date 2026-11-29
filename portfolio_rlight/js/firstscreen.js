@@ -22,6 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(() => {
         document.body.classList.add('intro-ready');
     });
+    setTimeout(() => {
+        document.body.classList.add('intro-ready');
+    }, 80);
 });
 
 // Pastikan halaman kembali normal jika pengunjung menekan tombol Back browser
@@ -88,7 +91,7 @@ function initIntroContent() {
 
     setIntroText('introBrandTitle', teks.namaBrand || 'Re-Light');
     setIntroText('introBrandEdition', teks.edisiBrand || 'Portfolio');
-    setIntroText('introMetaBadge', (teks.badgeKecil || 'Arsip Visual').trim());
+    setIntroText('introMetaBadge', (teks.badgeKecil || 'Archive').trim());
     setIntroText('introCreatorName', profil.nama || 'Raifan');
 
     if (teks.deskripsiPengantar) {
@@ -103,7 +106,7 @@ function initIntroContent() {
     if (totalCount > 0) {
         setIntroText(
             'introArchiveSummary',
-            `${designCount} Desain • ${sketchCount} Sketsa • ${photoCount} Fotografi • Catatan & Musik`
+            `${designCount} Desain • ${sketchCount} Sketsa • ${photoCount} Fotografi`
         );
     }
 }

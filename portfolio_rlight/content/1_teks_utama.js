@@ -33,7 +33,7 @@ const dataTeksUtama = {
     manifesto: "(Re:Light) — Mengulang proses, menemukan kembali kontras antara gelap dan terang. ",
 
     // 8. Teks kredit di bagian paling bawah website (Footer)
-    footerKredit: "made by Raifan. Dibuat dengan kesederhanaan."
+    footerKredit: "made by Rlight. Dibuat dengan kesederhanaan."
 };
 
 // Hubungkan ke sistem website (jangan dihapus)

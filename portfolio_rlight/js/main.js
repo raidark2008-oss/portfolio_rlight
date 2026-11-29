@@ -188,11 +188,11 @@ function loadAllCategorizedData() {
     return {
         siteInfo: {
             brandName: teks.namaBrand || "Re-Light",
-            edition: teks.edisiBrand || "Ed. 2024 / Studio Raifan",
-            footerCredit: teks.footerKredit || "Dirancang dan dirawat oleh Raifan."
+            edition: teks.edisiBrand || "Ed. 2024 / R.light Studio",
+            footerCredit: teks.footerKredit || "Dirancang oleh R.light"
         },
         hero: {
-            metaBadge: teks.badgeKecil || "Arsip Visual & Eksplorasi Digital • Raifan",
+            metaBadge: teks.badgeKecil || "Archive • Raifan",
             headingMain: teks.judulDepan || "Ulangi, definisikan, dan",
             headingEmphasized: teks.judulSorotan || "perbaiki cahaya.",
             description: teks.deskripsiPengantar || "",
@@ -203,13 +203,13 @@ function loadAllCategorizedData() {
         },
         profile: {
             name: profil.nama || "Raifan",
-            role: profil.peran || "Generalis Kreatif",
+            role: profil.peran || "General",
             avatar: profil.foto || "images/profile/profile.png.jpeg",
-            status: profil.status || "Terbuka untuk Kolaborasi",
+            status: profil.status || "Open For Collaboration",
             quote: profil.kutipan || "",
             bio: profil.bio || "",
             skills: profil.keahlian || [],
-            contactEmail: profil.email || "raifan.creator@example.com"
+            contactEmail: profil.email || "raidark2008@gmail.com"
         },
         artworks: [...listDesain, ...listSketsa, ...listFoto],
         essays: listEsai,
@@ -928,23 +928,23 @@ function renderMusicSection() {
     const m = siteData.music;
 
     if (m.header) {
-        setText('musicMetaBadge', m.header.badgeKecil || "Repositori Audio & Gelombang Suara");
-        setText('musicSectionTitle', m.header.judul || "Soundtrack Ruang Kreatif");
+        setText('musicMetaBadge', m.header.badgeKecil || "Vibing with my fav music");
+        setText('musicSectionTitle', m.header.judul || "Music Area");
         setText('musicSectionDesc', m.header.deskripsi || "");
     }
 
     if (m.player) {
-        setText('spotifyPlayerTitle', m.player.judul || "Re-Light: Darkroom Focus");
+        setText('spotifyPlayerTitle', m.player.judul || "Re-Light: #Izin Vibing");
 
         const iframe = document.getElementById('spotifyIframe');
-        const resolvedEmbed = toSpotifyEmbedUrl(m.player.embedUrl || m.player.tautanSpotify);
+        const resolvedEmbed = toSpotifyEmbedUrl(m.player.embedUrl || m.player.linkSpotify);
         if (iframe && resolvedEmbed) {
             iframe.src = resolvedEmbed;
         }
 
         const extLink = document.getElementById('spotifyExternalLink');
-        if (extLink && m.player.tautanSpotify) {
-            extLink.href = m.player.tautanSpotify;
+        if (extLink && m.player.linkSpotify) {
+            extLink.href = m.player.linkSpotify;
         }
     }
 
@@ -956,9 +956,9 @@ function renderMusicSection() {
         const card = document.createElement('div');
         card.className = 'music-track-card interactive-sheen';
 
-        const canLoadInPlayer = isDirectSpotifyPlayable(track.tautanSpotify);
+        const canLoadInPlayer = isDirectSpotifyPlayable(track.linkSpotify);
         const loadButtonHtml = canLoadInPlayer
-            ? `<button type="button" class="track-preview-btn" data-title="${escapeHtml(track.judul)}" data-url="${escapeHtml(track.tautanSpotify)}">
+            ? `<button type="button" class="track-preview-btn" data-title="${escapeHtml(track.judul)}" data-url="${escapeHtml(track.linkSpotify)}">
                    <i data-lucide="disc" size="14"></i> Muat di Player
                </button>`
             : '';
@@ -980,7 +980,7 @@ function renderMusicSection() {
                 <span>Kurasi Raifan</span>
                 <div class="track-actions-group">
                     ${loadButtonHtml}
-                    <a href="${escapeHtml(track.tautanSpotify || 'https://open.spotify.com')}" target="_blank" rel="noopener noreferrer" class="track-play-link">
+                    <a href="${escapeHtml(track.linkSpotify || 'https://open.spotify.com')}" target="_blank" rel="noopener noreferrer" class="track-play-link">
                         Putar di Spotify <i data-lucide="play-circle" size="14" style="color: #1db954;"></i>
                     </a>
                 </div>
@@ -990,7 +990,7 @@ function renderMusicSection() {
         const previewBtn = card.querySelector('.track-preview-btn');
         if (previewBtn) {
             previewBtn.addEventListener('click', () => {
-                loadTrackIntoSpotifyPlayer(track.judul, track.tautanSpotify);
+                loadTrackIntoSpotifyPlayer(track.judul, track.linkSpotify);
             });
         }
 
