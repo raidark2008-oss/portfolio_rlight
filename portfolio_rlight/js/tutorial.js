@@ -21,6 +21,8 @@
     let guideEl = null;
     let prevTargetEl = null;
     let _scrollRaf = 0;
+    let _scrollIdleTimer = 0;
+    let _stepTimer = 0;
     let _keyHandler = null;
     let _scrollHandler = null;
     let _resizeHandler = null;
@@ -73,14 +75,14 @@
             id: 'welcome',
             target: null,
             title: 'Hai, aku Lumi! ✨',
-            text: 'Selamat datang di Re-Light, ruang kreatif milik Raifan! Aku si makhluk cahaya kecil yang tinggal di sini. Biar kutunjukkan fitur-fitur seru yang bisa kamu eksplorasi — siap? Yuk mulai!',
+            text: 'Youkoso.., aku milik Raifan! Aku cahaya kecil yang tinggal di sini. Biar kutunjukkan kehebatan beliau yang bisa kamu eksplorasi — siap? Yuk mulai!',
             position: 'center'
         },
         {
             id: 'navbar',
             target: '.nav-links',
             title: 'Navigasi Cepat 🧭',
-            text: 'Ini bilah navigasi utama! Dari sini kamu bisa langsung loncat ke bagian Desain, Sketsa, Fotografi, Catatan, atau Musik hanya dengan satu klik. Praktis, kan?',
+            text: 'Ini navigasi utama! Dari sini kamu bisa langsung loncat ke bagian Desain, Sketsa, Fotografi, Catatan, atau Musik hanya dengan satu klik. Praktis, kan?',
             position: 'bottom',
             beforeShow: function () {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -89,14 +91,14 @@
         {
             id: 'lighting',
             target: '.lighting-control',
-            title: 'Ubah Suasana Cahaya 💡',
-            text: 'Coba ubah mood ruangan! Pilih Tungsten untuk kehangatan emas, Studio untuk cahaya netral, atau Noir untuk nuansa monokrom gelap. Klik dan rasakan perubahannya!',
+            title: 'Ubah Mood Cahaya Mu 💡',
+            text: 'Coba ubah mood ruangan! Pilih Tungsten kalo butuh kehangatan, Studio buat cahaya netral, atau Noir untuk kamu yang hidupnya gelap. Klik dan rasakan perubahannya!',
             position: 'bottom'
         },
         {
             id: 'sketch',
             target: '.atelier-split-grid .atelier-panel:first-child',
-            title: 'Eksperimen Sketsa ✎',
+            title: 'Sketch Area ✎',
             text: 'Kanvas coretan bebas! Pilih pensil, kuas cahaya, atau penghapus. Ubah warna dan ukuran kuas, lalu gambar sesukamu. Hasilnya bisa disimpan sebagai PNG juga, lho!',
             position: 'right',
             beforeShow: function () {
@@ -108,22 +110,22 @@
         {
             id: 'camera',
             target: '.atelier-split-grid .atelier-panel:nth-child(2)',
-            title: 'Simulasi Fotografi 📷',
-            text: 'Bidikan kamera jalanan! Tekan "Cekrek!" untuk menjepret foto berikutnya. Atur aperture dan ganti filter film layaknya kamera analog asli. Seru!',
+            title: 'FotoHolic 📷',
+            text: 'Buat kamu yang FotoHolic! Tekan "Cekrek!" untuk menjepret foto berikutnya. Atur aperture dan ganti filter film layaknya kamera analog asli. Seru!',
             position: 'left'
         },
         {
             id: 'music',
             target: '#music-section .section-header',
-            title: 'Soundtrack Ruang Kreatif 🎵',
-            text: 'Playlist Spotify yang menemani proses kreatif! Klik lagu di daftar koleksi untuk memutarnya langsung di pemutar embed. Cocok menemanimu menjelajah Re-Light.',
+            title: 'Music Area🎵',
+            text: 'Playlist Spotify yang menemani proses tuan! Klik lagu di daftar koleksi untuk memutarnya langsung di pemutar embed. Cocok menemanimu menjelajah Re-Light.',
             position: 'top'
         },
         {
             id: 'farewell',
             target: null,
-            title: 'Selamat Menjelajah! 🌟',
-            text: 'Itu dia fitur-fitur seru di Re-Light! Sekarang giliran kamu eksplorasi sesukanya. Kalau butuh aku lagi, klik tombol ✨ di pojok kanan bawah, ya. Sampai jumpa dan selamat berkarya!',
+            title: 'Sayonara! 🌟',
+            text: 'Itu dia fitur-fitur seru di Re-Light! Sekarang giliran kamu eksplorasi sesukanya. Kalau butuh aku lagi, klik tombol ✨ di pojok kanan bawah, ya. Sampai jumpa dan jangan lupain aku ya..!',
             position: 'center',
             beforeShow: function () {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -249,9 +251,14 @@
         };
         document.addEventListener('keydown', _keyHandler, true);
 
-        // Scroll handler — reposisi spotlight saat scroll
+        // Scroll handler — reposisi spotlight tanpa memicu transisi CSS yang berat di HP
         _scrollHandler = function () {
             if (!isActive) return;
+            if (overlayEl) overlayEl.classList.add('is-repositioning');
+            clearTimeout(_scrollIdleTimer);
+            _scrollIdleTimer = setTimeout(function () {
+                if (overlayEl) overlayEl.classList.remove('is-repositioning');
+            }, 120);
             cancelAnimationFrame(_scrollRaf);
             _scrollRaf = requestAnimationFrame(function () { repositionCurrent(); });
         };
@@ -260,12 +267,20 @@
         // Resize handler
         _resizeHandler = function () {
             if (!isActive) return;
+            if (overlayEl) overlayEl.classList.add('is-repositioning');
+            clearTimeout(_scrollIdleTimer);
+            _scrollIdleTimer = setTimeout(function () {
+                if (overlayEl) overlayEl.classList.remove('is-repositioning');
+            }, 120);
             repositionCurrent();
         };
         window.addEventListener('resize', _resizeHandler, { passive: true });
     }
 
     function destroyDOM() {
+        cancelAnimationFrame(_scrollRaf);
+        clearTimeout(_scrollIdleTimer);
+        clearTimeout(_stepTimer);
         if (_keyHandler) document.removeEventListener('keydown', _keyHandler, true);
         if (_scrollHandler) window.removeEventListener('scroll', _scrollHandler);
         if (_resizeHandler) window.removeEventListener('resize', _resizeHandler);
@@ -299,6 +314,10 @@
         var step = STEPS[idx];
         if (!step) return;
 
+        clearTimeout(_stepTimer);
+
+        if (guideEl) guideEl.classList.add('is-switching');
+
         // Update konten bubble
         var titleEl = document.getElementById('tutTitle');
         var textEl = document.getElementById('tutText');
@@ -323,9 +342,15 @@
             step.beforeShow();
         }
 
-        // Posisikan elemen dengan delay agar scroll selesai
-        var delay = step.beforeShow ? 500 : 60;
-        setTimeout(function () { positionElements(step); }, delay);
+        // Posisikan elemen dengan delay agar layout & scroll selesai
+        var delay = step.beforeShow ? 360 : 50;
+        _stepTimer = setTimeout(function () {
+            if (!isActive) return;
+            positionElements(step);
+            requestAnimationFrame(function () {
+                if (guideEl) guideEl.classList.remove('is-switching');
+            });
+        }, delay);
     }
 
     function endTutorial(completed) {
@@ -356,51 +381,67 @@
 
     function repositionCurrent() {
         var step = STEPS[stepIdx];
-        if (!step || !step.target) return;
+        if (!step) return;
+        if (!step.target) {
+            positionCenter();
+            return;
+        }
         var target = document.querySelector(step.target);
         if (target) {
             positionWithTarget(target, step);
         }
     }
 
+    function positionCenter() {
+        if (!guideEl) return;
+        clearHighlight();
+        spotlightEl.style.opacity = '0';
+        guideEl.className = 'tutorial-guide pos-center is-active';
+
+        var guideW = guideEl.offsetWidth || Math.min(360, window.innerWidth - 32);
+        var guideH = guideEl.offsetHeight || 280;
+        var x = Math.round((window.innerWidth - guideW) / 2);
+        var y = Math.round((window.innerHeight - guideH) / 2);
+        guideEl.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
+    }
+
     function positionElements(step) {
         if (!step.target) {
-            // Mode tengah: Lumi + bubble di center layar
-            clearHighlight();
-            spotlightEl.style.opacity = '0';
-            guideEl.className = 'tutorial-guide pos-center is-active';
-            guideEl.style.top = '';
-            guideEl.style.left = '';
+            positionCenter();
             return;
         }
 
         var targetEl = document.querySelector(step.target);
         if (!targetEl) {
-            // Target tidak ditemukan — fallback ke center
-            positionElements({ id: step.id, target: null, title: step.title, text: step.text, position: 'center' });
+            positionCenter();
             return;
         }
 
         // Scroll target ke view jika di luar viewport
         var rect = targetEl.getBoundingClientRect();
-        if (rect.top < 80 || rect.bottom > window.innerHeight - 60) {
+        if (rect.top < 76 || rect.bottom > window.innerHeight - 40) {
             targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setTimeout(function () { positionWithTarget(targetEl, step); }, 420);
+            clearTimeout(_stepTimer);
+            _stepTimer = setTimeout(function () {
+                if (isActive) positionWithTarget(targetEl, step);
+            }, 380);
         } else {
             positionWithTarget(targetEl, step);
         }
     }
 
     function positionWithTarget(targetEl, step) {
+        if (!guideEl || !spotlightEl) return;
         var isMobile = window.innerWidth < 768;
         var rect = targetEl.getBoundingClientRect();
-        var pad = 10;
+        var pad = isMobile ? 6 : 10;
 
-        // Update spotlight (sorotan)
-        spotlightEl.style.top = (rect.top - pad) + 'px';
-        spotlightEl.style.left = (rect.left - pad) + 'px';
-        spotlightEl.style.width = (rect.width + pad * 2) + 'px';
-        spotlightEl.style.height = (rect.height + pad * 2) + 'px';
+        // Update spotlight menggunakan GPU transform untuk posisi
+        var sx = Math.round(rect.left - pad);
+        var sy = Math.round(rect.top - pad);
+        spotlightEl.style.transform = 'translate3d(' + sx + 'px, ' + sy + 'px, 0)';
+        spotlightEl.style.width = Math.round(rect.width + pad * 2) + 'px';
+        spotlightEl.style.height = Math.round(rect.height + pad * 2) + 'px';
         spotlightEl.style.opacity = '1';
 
         // Highlight target
@@ -410,42 +451,47 @@
         var pos = isMobile ? 'bottom' : (step.position || 'bottom');
         guideEl.className = 'tutorial-guide pos-' + pos + ' is-active';
 
-        // Hitung posisi guide
-        var guideW = Math.min(440, window.innerWidth - 32);
-        var guideH = 240; // estimasi
+        // Ukur dimensi aktual guide agar akurat di semua ukuran HP
+        var guideW = guideEl.offsetWidth || Math.min(440, window.innerWidth - 32);
+        var guideH = guideEl.offsetHeight || 240;
+        var gap = isMobile ? 12 : 18;
         var top = 0;
         var left = 0;
 
+        // Di HP, otomatis pindah ke atas target jika ruang di bawah sempit
+        if (isMobile && pos === 'bottom') {
+            var spaceBelow = window.innerHeight - (rect.bottom + pad + gap);
+            var spaceAbove = rect.top - pad - gap;
+            if (spaceBelow < guideH + 12 && spaceAbove > spaceBelow) {
+                pos = 'top';
+                guideEl.className = 'tutorial-guide pos-top is-active';
+            }
+        }
+
         switch (pos) {
             case 'bottom':
-                top = rect.bottom + pad + 18;
+                top = rect.bottom + pad + gap;
                 left = rect.left + rect.width / 2 - guideW / 2;
                 break;
             case 'top':
-                top = rect.top - pad - guideH - 18;
+                top = rect.top - pad - guideH - gap;
                 left = rect.left + rect.width / 2 - guideW / 2;
                 break;
             case 'right':
                 top = rect.top + rect.height / 2 - guideH / 2;
-                left = rect.right + pad + 18;
+                left = rect.right + pad + gap;
                 break;
             case 'left':
                 top = rect.top + rect.height / 2 - guideH / 2;
-                left = rect.left - pad - guideW - 18;
+                left = rect.left - pad - guideW - gap;
                 break;
         }
 
         // Clamp agar tidak keluar layar
-        left = Math.max(16, Math.min(left, window.innerWidth - guideW - 16));
-        top = Math.max(84, Math.min(top, window.innerHeight - guideH - 16));
+        left = Math.round(Math.max(16, Math.min(left, window.innerWidth - guideW - 16)));
+        top = Math.round(Math.max(16, Math.min(top, window.innerHeight - guideH - 16)));
 
-        // Jika top masih terlalu tinggi di mobile, pindah ke bawah target
-        if (top < 84) {
-            top = rect.bottom + pad + 18;
-        }
-
-        guideEl.style.top = top + 'px';
-        guideEl.style.left = left + 'px';
+        guideEl.style.transform = 'translate3d(' + left + 'px, ' + top + 'px, 0)';
     }
 
     function highlightTarget(el) {

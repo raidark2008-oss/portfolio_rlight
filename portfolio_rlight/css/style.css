@@ -3079,16 +3079,23 @@ body.is-igniting .intro-exit-curtain {
 /* Spotlight (sorotan pada elemen target) — box-shadow menciptakan tirai gelap */
 .tutorial-spotlight {
     position: fixed;
+    top: 0;
+    left: 0;
     z-index: 10001;
     border-radius: var(--radius-md);
-    box-shadow: 0 0 0 9999px rgba(6, 7, 10, 0.78);
+    box-shadow: 0 0 0 120vmax rgba(6, 7, 10, 0.78);
     pointer-events: none;
     opacity: 0;
-    transition: top 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                left 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    will-change: transform, width, height, opacity;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.52s cubic-bezier(0.22, 1, 0.36, 1),
                 opacity 0.35s ease;
+}
+
+.tutorial-overlay.is-repositioning .tutorial-spotlight,
+.tutorial-overlay.is-repositioning .tutorial-guide {
+    transition-duration: 0s !important;
 }
 
 /* Elemen yang sedang di-highlight naik di atas spotlight */
@@ -3098,35 +3105,30 @@ body.is-igniting .intro-exit-curtain {
     pointer-events: auto !important;
 }
 
-/* Guide container (Lumi + Bubble) */
+/* Guide container (Lumi + Bubble) — 100% GPU translate3d agar mulus di HP */
 .tutorial-guide {
     position: fixed;
+    top: 0;
+    left: 0;
     z-index: 10003;
     display: flex;
     align-items: flex-start;
     gap: 14px;
     max-width: 460px;
     pointer-events: auto;
-    transition: top 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                left 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.32s ease;
     opacity: 0;
-    transform: scale(0.92);
+    transform: translate3d(0, 0, 0) scale(0.94);
 }
 
 .tutorial-guide.is-active {
     opacity: 1;
-    transform: scale(1);
-    transition: top 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                left 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.3s ease 0.1s,
-                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
 }
 
 /* Center mode: Lumi di tengah layar */
 .tutorial-guide.pos-center {
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) scale(1) !important;
     flex-direction: column;
     align-items: center;
     text-align: center;
@@ -3140,50 +3142,59 @@ body.is-igniting .intro-exit-curtain {
     flex-direction: row-reverse;
 }
 
-/* Lumi Character */
+/* Lumi Character — tanpa CSS filter: drop-shadow agar tidak lag di HP */
 .tutorial-lumi {
     flex-shrink: 0;
-    width: 80px;
-    height: 80px;
-    animation: lumiFloat 3s ease-in-out infinite;
-    filter: drop-shadow(0 4px 14px rgba(227, 141, 74, 0.45));
+    width: 82px;
+    height: 82px;
+    will-change: transform;
+    transform: translateZ(0);
+    animation: lumiFloat 4.2s ease-in-out infinite;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tutorial-guide.pos-center .tutorial-lumi {
-    width: 100px;
-    height: 100px;
+    width: 102px;
+    height: 102px;
     margin-bottom: 4px;
 }
 
 .lumi-svg {
     width: 100%;
     height: 100%;
+    display: block;
 }
 
-/* Animasi sayap Lumi */
+/* Animasi sayap Lumi (GPU-accelerated) */
 .lumi-wing-l {
-    transform-origin: 36px 48px;
-    animation: lumiWingL 1.1s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 90% 50%;
+    will-change: transform;
+    animation: lumiWingL 1.25s ease-in-out infinite;
 }
 
 .lumi-wing-r {
-    transform-origin: 84px 48px;
-    animation: lumiWingR 1.1s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 10% 50%;
+    will-change: transform;
+    animation: lumiWingR 1.25s ease-in-out infinite;
 }
 
 @keyframes lumiFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+    25% { transform: translate3d(2px, -6px, 0) rotate(1deg); }
+    50% { transform: translate3d(0, -10px, 0) rotate(2deg); }
+    75% { transform: translate3d(-2px, -5px, 0) rotate(-0.5deg); }
 }
 
 @keyframes lumiWingL {
-    0%, 100% { transform: rotate(-20deg) scaleY(1); }
-    50% { transform: rotate(-8deg) scaleY(0.82); }
+    0%, 100% { transform: rotate(-16deg) scaleY(1); }
+    50% { transform: rotate(4deg) scaleY(0.84); }
 }
 
 @keyframes lumiWingR {
-    0%, 100% { transform: rotate(20deg) scaleY(1); }
-    50% { transform: rotate(8deg) scaleY(0.82); }
+    0%, 100% { transform: rotate(16deg) scaleY(1); }
+    50% { transform: rotate(-4deg) scaleY(0.84); }
 }
 
 /* Speech Bubble */
@@ -3194,7 +3205,14 @@ body.is-igniting .intro-exit-curtain {
     padding: 20px 22px 16px;
     min-width: 280px;
     max-width: 360px;
-    box-shadow: 0 8px 36px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    contain: layout style;
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tutorial-guide.is-switching .tutorial-bubble {
+    opacity: 0.45;
+    transform: translate3d(0, 4px, 0) scale(0.985);
 }
 
 .tutorial-bubble-header {
@@ -3321,16 +3339,17 @@ body.is-igniting .intro-exit-curtain {
 /* Mobile responsive tutorial */
 @media (max-width: 720px) {
     .tutorial-guide {
+        width: calc(100vw - 32px);
         max-width: calc(100vw - 32px) !important;
         flex-direction: column !important;
         align-items: center !important;
-    }
-    .tutorial-guide.pos-center {
-        width: calc(100vw - 32px);
+        gap: 8px;
     }
     .tutorial-bubble {
+        width: 100%;
         min-width: 0;
         max-width: 100%;
+        padding: 16px 18px 14px;
     }
     .tutorial-lumi {
         width: 68px;

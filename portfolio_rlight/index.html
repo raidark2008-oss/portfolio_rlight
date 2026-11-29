@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Re-Light | Arsip Visual & Portofolio Raifan</title>
+    <title>Re-Light | My Archive & Portfolio </title>
     
     <!-- Tipografi Handwritten: Caveat (Display), Patrick Hand (Body), Architects Daughter (Catatan) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +23,7 @@
             try {
                 const params = new URLSearchParams(window.location.search);
                 const fromIntroParam = params.get('entered') === '1';
+                const skipIntro = params.get('direct') === '1';
                 const themeParam = params.get('theme');
 
                 let fromIntroSession = false;
@@ -36,6 +37,12 @@
                     sessionStorage.removeItem('relight_intro_entered');
                 } catch (e) {
                     // Abaikan jika sessionStorage tidak dapat diakses
+                }
+
+                // Selalu arahkan ke menu awal (firstscreen.html) setiap kali masuk website langsung
+                if (!fromIntroParam && !fromIntroSession && !skipIntro) {
+                    window.location.replace('firstscreen.html');
+                    return;
                 }
 
                 const activeTheme = themeParam || savedTheme;
@@ -95,11 +102,11 @@
                 <button type="button" class="nav-btn" data-category="design" onclick="filterCatalog('design', this)">Desain</button>
                 <button type="button" class="nav-btn" data-category="sketch" onclick="filterCatalog('sketch', this)">Sketsa</button>
                 <button type="button" class="nav-btn" data-category="photo" onclick="filterCatalog('photo', this)">Fotografi</button>
-                <button type="button" class="nav-btn" data-section="writing-section" onclick="scrollToSection('writing-section', this)">Catatan</button>
+                <button type="button" class="nav-btn" data-section="writing-section" onclick="scrollToSection('writing-section', this)">Note</button>
                 <button type="button" class="nav-btn" data-section="music-section" onclick="scrollToSection('music-section', this)">
                     <i data-lucide="music" size="14" style="color: #1db954;"></i> Musik
                 </button>
-                <button type="button" class="nav-btn" data-section="about-section" onclick="scrollToSection('about-section', this)">Tentang</button>
+                <button type="button" class="nav-btn" data-section="about-section" onclick="scrollToSection('about-section', this)">About Me</button>
             </nav>
 
             <!-- Pengatur Suhu Cahaya (Tungsten, Studio, Noir) -->
@@ -119,9 +126,9 @@
         <section class="hero" id="hero-section">
             <div class="hero-top-row enter-stagger" style="--enter-order: 1;">
                 <div class="hero-meta">
-                    <span id="heroMetaDisplay">Arsip Visual & Eksplorasi Digital</span>
+                    <span id="heroMetaDisplay">Archive & Eksplor</span>
                     <span>•</span>
-                    <span>Raifan</span>
+                    <span>R.Light</span>
                 </div>
 
                 <!-- Motion Graphic: Lampu Filamen Tulis Tangan Berdenyut -->
@@ -156,27 +163,27 @@
             <div class="hero-sub enter-stagger" style="--enter-order: 3;">
                 <div>
                     <p class="hero-desc" id="heroDescDisplay">
-                        Sebuah kurasi karya santai tanpa pretensi. Merangkum eksplorasi desain visual, coretan sketsa lepas, dan fragmen fotografi jalanan yang sempat tercecer di folder-folder tak bernama.
+                        karya santai tanpa pretensi, eksplorasi desain, sketching, dan foto lama yang sempat tercecer di folder-folder tak bernama.
                     </p>
                     <div class="hero-stats">
                         <div class="stat-item">
                             <span class="stat-num" id="totalCount">0</span>
-                            <span class="stat-label">Arsip Karya</span>
+                            <span class="stat-label">Archive</span>
                         </div>
                         <div class="stat-item">
                             <span class="stat-num" id="statEssaysCount">3</span>
-                            <span class="stat-label">Catatan Esai</span>
+                            <span class="stat-label">Note</span>
                         </div>
                         <div class="stat-item">
                             <span class="stat-num">1</span>
-                            <span class="stat-label" id="statCreatorRole">Kreator Biasa</span>
+                            <span class="stat-label" id="statCreatorRole">Kreator</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="hero-manifesto">
                     <p id="heroManifestoDisplay">
-                        <strong>(Re:Light)</strong> — Mengulang proses, menemukan kembali kontras antara gelap dan terang. Sebuah wadah kreatif untuk bereksperimen dengan berbagai medium visual tanpa batasan label.
+                        <strong>(Re:Light)</strong> — Mengulang proses, menemukan kembali kontras antara gelap dan terang. Menyusun ulang cahaya, menata bayangan, dan menyalakan kembali percikan inspirasi yang sempat redup.
                     </p>
                 </div>
             </div>
@@ -186,18 +193,18 @@
         <div class="motion-marquee enter-stagger" style="--enter-order: 4;" aria-hidden="true">
             <div class="marquee-track">
                 <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> RE-LIGHT STUDIO</span>
-                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> ASAL CORET</span>
-                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> ASAL CEKREK</span>
+                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> SKETCH</span>
+                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> FOTOHOLIC</span>
                 <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> DIGITAL DESIGN</span>
-                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> SOUNDTRACK RUANG GELAP</span>
-                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> ARSIP VISUAL RAIFAN</span>
+                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> MUSIC AREA</span>
+                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> ARCHIVE R.LIGHT</span>
                 <!-- Duplikasi untuk loop tanpa putus -->
                 <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> RE-LIGHT STUDIO</span>
-                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> ASAL CORET</span>
-                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> ASAL CEKREK</span>
+                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> SKETCH</span>
+                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> FOTOHOLIC</span>
                 <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> DIGITAL DESIGN</span>
-                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> SOUNDTRACK RUANG GELAP</span>
-                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> ARSIP VISUAL RAIFAN</span>
+                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> MUSIC AREA</span>
+                <span><svg class="marquee-star" viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg> ARCHIVE R.LIGHT</span>
             </div>
         </div>
 
@@ -213,7 +220,7 @@
                     Digital Design <span class="filter-count" id="countDesign">0</span>
                 </button>
                 <button type="button" class="filter-pill" data-category="sketch" onclick="filterCatalog('sketch', this)">
-                    Sketsa Lepas <span class="filter-count" id="countSketch">0</span>
+                    Sketch <span class="filter-count" id="countSketch">0</span>
                 </button>
                 <button type="button" class="filter-pill" data-category="photo" onclick="filterCatalog('photo', this)">
                     Fotografi <span class="filter-count" id="countPhoto">0</span>
@@ -234,7 +241,7 @@
                 <div class="atelier-intro-text">
                     <h2>Sketch Area</h2>
                     <p>
-                        Bagian <em>"Semua"</em> Anda bisa mencoret sketsa bebas, mengoperasikan simulasi bidikan kamera jalanan, atau menguji suhu pencahayaan. Untuk melihat galeri foto lengkap, pilih tab <strong>Desain</strong>, <strong>Sketsa</strong>, atau <strong>Fotografi</strong> di atas.
+                        Bagian <em>"Semua"</em> Anda bisa mencoret sketch, simulasi fotoholis, atau uji pencahayaan. Untuk melihat galeri foto lengkap, pilih tab <strong>Desain</strong>, <strong>Sketsa</strong>, atau <strong>Fotografi</strong> di atas.
                     </p>
                 </div>
                 <div class="atelier-live-pill">
@@ -250,10 +257,10 @@
                     <div>
                         <div class="panel-header">
                             <div>
-                                <div class="panel-kicker">Eksperimen Sketsa</div>
-                                <h3 class="panel-title">Kanvas Coretan Bebas</h3>
+                                <div class="panel-kicker">Sketch Iseng</div>
+                                <h3 class="panel-title">Sketch Bebas</h3>
                             </div>
-                            <span class="panel-badge">Asal Coret ✎</span>
+                            <span class="panel-badge">Asal Sketch ✎</span>
                         </div>
 
                         <!-- Area Menggambar dengan Latar Buku Sketsa Titik-Titik -->
@@ -310,10 +317,10 @@
                     <div>
                         <div class="panel-header">
                             <div>
-                                <div class="panel-kicker">Simulasi Fotografi</div>
-                                <h3 class="panel-title">Bidikan Lensa & Shutter</h3>
+                                <div class="panel-kicker">Cobain Fotografi</div>
+                                <h3 class="panel-title">Shoot Lensa & Shutter</h3>
                             </div>
-                            <span class="panel-badge">Asal Cekrek 📷</span>
+                            <span class="panel-badge">Cekrek 📷</span>
                         </div>
 
                         <!-- Jendela Bidik Kamera -->
@@ -370,10 +377,10 @@
             <div class="light-lab-panel interactive-sheen reveal-on-scroll">
                 <div class="panel-header">
                     <div>
-                        <div class="panel-kicker">Laboratorium Optik</div>
-                        <h3 class="panel-title">Eksperimen Temperatur Suhu Cahaya (Kelvin)</h3>
+                        <div class="panel-kicker">Atur Fotomu</div>
+                        <h3 class="panel-title">Pengaturan Temperatur Suhu Cahaya</h3>
                     </div>
-                    <span class="panel-badge">Re:Light Simulator</span>
+                    <span class="panel-badge">Atur Temperatur</span>
                 </div>
 
                 <div class="light-lab-slider-row">
@@ -392,7 +399,7 @@
 
                     <div class="slider-unit">
                         <div class="slider-label-line">
-                            <span style="color:var(--text-heading);">Intensitas Sorotan (Light Beam Radius)</span>
+                            <span style="color:var(--text-heading);">Light Beam Radius</span>
                             <span id="beamValueDisplay" style="color:var(--accent-warm);">65% (Sedang)</span>
                         </div>
                         <input type="range" class="slider-input" id="beamSlider" min="20" max="100" value="65" oninput="updateBeamSlider(this.value)">
@@ -408,8 +415,8 @@
             <!-- Modul 4: Pintu Masuk ke Galeri Foto Per Kategori -->
             <div class="portals-section-header reveal-on-scroll">
                 <div>
-                    <span class="hero-meta">Pintu Masuk Galeri Foto</span>
-                    <h3>Pilih Kategori untuk Melihat Gambar</h3>
+                    <span class="hero-meta">Open My Gallery</span>
+                    <h3>Pilih Kategori</h3>
                 </div>
             </div>
 
@@ -425,9 +432,9 @@
 
                 <div class="portal-card interactive-sheen reveal-on-scroll" onclick="filterCatalog('sketch')">
                     <div>
-                        <div class="portal-kicker">№ 02 / SKETSA</div>
-                        <h4 class="portal-title">Sketsa Lepas (<span id="portalCountSketch">6</span> Karya)</h4>
-                        <p class="portal-desc">Koleksi coretan figuratif, studi anatomi wajah, arsir gelap terang, dan garis ekspresif bebas.</p>
+                        <div class="portal-kicker">№ 02 / SKETCH</div>
+                        <h4 class="portal-title">Sketching (<span id="portalCountSketch">6</span> Karya)</h4>
+                        <p class="portal-desc">Koleksi Sketch ekspresif bebas.</p>
                     </div>
                     <span class="portal-action">Buka Galeri Sketsa <i data-lucide="arrow-right" size="14"></i></span>
                 </div>
@@ -435,8 +442,8 @@
                 <div class="portal-card interactive-sheen reveal-on-scroll" onclick="filterCatalog('photo')">
                     <div>
                         <div class="portal-kicker">№ 03 / FOTOGRAFI</div>
-                        <h4 class="portal-title">Fotografi Jalanan (<span id="portalCountPhoto">9</span> Karya)</h4>
-                        <p class="portal-desc">Koleksi rekaman visual malam jalanan, geometri arsitektur, rimba senja, dan human interest.</p>
+                        <h4 class="portal-title">FotoHolic(<span id="portalCountPhoto">9</span> Karya)</h4>
+                        <p class="portal-desc">Koleksi foto that interesting.</p>
                     </div>
                     <span class="portal-action">Buka Galeri Fotografi <i data-lucide="arrow-right" size="14"></i></span>
                 </div>
@@ -456,11 +463,11 @@
         <section class="writing-section reveal-on-scroll" id="writing-section">
             <div class="section-header">
                 <div>
-                    <span class="hero-meta">Pemikiran & Refleksi</span>
-                    <h2 class="section-title">Catatan di Antara Cahaya</h2>
+                    <span class="hero-meta">Ideologi & Muhasabah</span>
+                    <h2 class="section-title">Di Antara Cahaya</h2>
                 </div>
                 <p class="section-sub">
-                    Gagasan singkat mengenai estetika, kejujuran proses belajar, dan narasi di balik apa yang kita ciptakan.
+                    Gagasan singkat mengenai estetika, kejujuran proses, dan narasi di balik apa yang kita ciptakan.
                 </p>
             </div>
 
@@ -479,12 +486,12 @@
                     <div class="music-spotify-badge">
                         <span class="spotify-dot"></span>
                         <i data-lucide="music" size="14"></i>
-                        <span id="musicMetaBadge">Repositori Audio & Gelombang Suara</span>
+                        <span id="musicMetaBadge">Temani Introvert Mu</span>
                     </div>
-                    <h2 class="section-title" id="musicSectionTitle">Soundtrack Ruang Kreatif</h2>
+                    <h2 class="section-title" id="musicSectionTitle">Music Area</h2>
                 </div>
                 <p class="section-sub" id="musicSectionDesc">
-                    Koleksi kurasi playlist dan lagu Spotify yang menemani proses mendesain poster, mencoret sketsa malam hari, hingga berburu foto jalanan.
+                    Koleksi playlist dan lagu Spotify yang menemani proses ku
                 </p>
             </div>
 
@@ -494,8 +501,8 @@
                 <div class="spotify-player-card interactive-sheen">
                     <div class="player-header-wrap">
                         <div>
-                            <span class="spotify-kicker">OFFICIAL SPOTIFY PLAYER</span>
-                            <h3 class="spotify-player-title" id="spotifyPlayerTitle">Re-Light: Darkroom Focus</h3>
+                            <span class="spotify-kicker">SPOTIFY PLAYER</span>
+                            <h3 class="spotify-player-title" id="spotifyPlayerTitle">Re-Light: Music Area</h3>
                         </div>
 
                         <!-- Visual Vinyl & Equalizer -->
@@ -550,8 +557,8 @@
                     <div class="about-img-box">
                         <img id="profileAvatarImg" src="images/profile/profile.png.jpeg" alt="Raifan">
                     </div>
-                    <h3 class="about-name" id="profileNameDisplay">Raifan</h3>
-                    <p class="about-role" id="profileRoleDisplay">Generalis Kreatif</p>
+                    <h3 class="about-name" id="profileNameDisplay">R.light</h3>
+                    <p class="about-role" id="profileRoleDisplay">General</p>
                     <div class="about-status-tag">
                         <span class="status-dot"></span>
                         <span id="profileStatusDisplay">Terbuka untuk Kolaborasi</span>
@@ -565,12 +572,12 @@
                     </blockquote>
 
                     <p class="about-bio-text" id="profileBioDisplay">
-                        Halo, saya Raifan. Di balik label portofolio ini, saya hanyalah seseorang yang senang mengamati hal-hal visual di sekitar kita...
+                        Halo, saya R.light. Di balik label portofolio ini, saya hanyalah seseorang yang senang mengamati hal-hal visual di sekitar kita...
                     </p>
 
                     <!-- Matriks Keahlian / Alat -->
                     <div class="skills-matrix">
-                        <div class="skills-label">Medium & Alat Eksplorasi</div>
+                        <div class="skills-label">Tool Eksplorasi</div>
                         <div class="skills-chips" id="skillsContainer">
                             <!-- Skill chips dimasukkan otomatis dari content/2_profil_saya.js -->
                         </div>
@@ -579,10 +586,10 @@
                     <!-- Tombol Aksi Kontak -->
                     <div class="contact-cta">
                         <button type="button" class="btn-primary" id="contactEmailBtn">
-                            <i data-lucide="mail" size="15"></i> Hubungi / Salin Email
+                            <i data-lucide="mail" size="15"></i> Mail Me
                         </button>
                         <button type="button" class="btn-secondary" onclick="filterCatalog('photo')">
-                            <i data-lucide="camera" size="15"></i> Lihat Foto Pilihan
+                            <i data-lucide="camera" size="15"></i> Lihat Foto 
                         </button>
                     </div>
                 </div>
@@ -598,10 +605,10 @@
             <div class="footer-brand">
                 <span class="brand-lamp"></span>
                 <strong>Re-Light</strong>
-                <span>• Arsip Kreatif Digital</span>
+                <span>• Digital Archive</span>
             </div>
             <div class="footer-credit" id="footerCreditDisplay">
-                Dirancang dan dirawat oleh <strong>Raifan</strong>. Dibuat dengan niat dan kesederhanaan.
+                Dirancang oleh <strong>R.light</strong>. Dibuat dengan niat dan kesederhanaan.
             </div>
             <div>
                 <button type="button" class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
@@ -667,7 +674,7 @@
             <button type="button" class="modal-close-btn" onclick="closeEssayModal()" title="Tutup (Esc)">
                 <i data-lucide="x" size="18"></i>
             </button>
-            <div class="essay-modal-kicker">Catatan Pemikiran Raifan</div>
+            <div class="essay-modal-kicker">My Note Raifan</div>
             <h2 class="essay-modal-title" id="essayModalTitle">Judul Esai</h2>
             <div class="essay-modal-body" id="essayModalBody">
                 <!-- Teks paragraf esai dimasukkan oleh js/main.js -->
@@ -680,7 +687,7 @@
     <!-- ==================================================================== -->
     <div class="toast" id="toast" role="status" aria-live="polite">
         <i data-lucide="check-circle" size="16" style="color: #4ade80;"></i>
-        <span id="toastMsg">Alamat email disalin ke clipboard!</span>
+        <span id="toastMsg">Alamat email sudah disalin!</span>
     </div>
 
     <!-- ==================================================================== -->

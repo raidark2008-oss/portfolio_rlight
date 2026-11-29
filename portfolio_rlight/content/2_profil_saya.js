@@ -22,7 +22,7 @@ const dataProfil = {
     foto: "images/profile/profile.png.jpeg",
 
     // 4. Status ketersediaan (ditandai titik hijau menyala)
-    status: "Terbuka untuk Kolaborasi",
+    status: "Open For Collaboration",
 
     // 5. Kutipan statement utama Anda
     kutipan: "Seorang manusia biasa yang lumayan bisa banyak hal tapi 'bisa'-nya nanggung. Website ini berawal dari rasa gabut, tapi semoga tetap memberi nilai.",
@@ -36,7 +36,7 @@ const dataProfil = {
         "Vibecoder",
         "Sketching",
         "Photography",
-        "Layouting",
+        "Coding",
         "Visual Storytelling"
     ],
 
